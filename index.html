@@ -831,7 +831,11 @@ try{
 }
 (function(){
   var sp=document.getElementById('splash');
-  if(sp){ requestAnimationFrame(function(){ sp.classList.add('gone'); setTimeout(function(){ sp.remove(); }, 500); }); }
+  if(!sp) return;
+  setTimeout(function(){
+    sp.classList.add('gone');
+    setTimeout(function(){ if(sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 480);
+  }, 40);
 })();
 </script>
 </body>
